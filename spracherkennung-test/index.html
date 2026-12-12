@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sprachtest">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Spracherkennungs-Test</title>
+<style>
+  :root { --bg: #fff; --fg: #111; --karte: #f2f2f5; --akzent: #0a66c2; --rot: #c62828; --gruen: #2e7d32; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111; --fg: #eee; --karte: #222228; --akzent: #4ea1ff; --rot: #ef5350; --gruen: #66bb6a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom));
+         font: 17px/1.4 -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  h1 { font-size: 1.3rem; margin: 0 0 12px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  section { background: var(--karte); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .satz { font-size: 1.15rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  td { padding: 3px 0; vertical-align: top; }
+  td:first-child { width: 55%; }
+  .ja { color: var(--gruen); font-weight: 600; } .nein { color: var(--rot); font-weight: 600; }
+  button { display: block; width: 100%; min-height: 48px; margin: 8px 0; border: 0; border-radius: 10px;
+           font: inherit; font-weight: 600; background: var(--akzent); color: #fff; }
+  button.laeuft { background: var(--rot); }
+  button.leise { background: transparent; color: var(--akzent); border: 1px solid var(--akzent); }
+  button:disabled { opacity: .5; }
+  .text { min-height: 3em; white-space: pre-wrap; background: var(--bg); border-radius: 8px; padding: 8px; }
+  .zwischen { opacity: .6; font-style: italic; }
+  audio { width: 100%; margin-top: 8px; }
+  #protokoll { font: 13px/1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap; max-height: 40vh; overflow: auto;
+               background: var(--bg); border-radius: 8px; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>Spracherkennungs-Test</h1>
+
+<section>
+  <h2>Testsatz (laut vorlesen)</h2>
+  <p class="satz">„Ähm, die Frühschicht beginnt heute, äh, in Gang drei.“</p>
+</section>
+
+<section>
+  <h2>Gerät</h2>
+  <table id="geraet"></table>
+</section>
+
+<section>
+  <h2>Knopf 1: Nur Erkennung</h2>
+  <button id="knopf1">Erkennung starten</button>
+</section>
+
+<section>
+  <h2>Knopf 2: Erkennung und Aufnahme gleichzeitig</h2>
+  <button id="knopf2">Erkennung + Aufnahme starten</button>
+  <audio id="wiedergabe" controls hidden></audio>
+</section>
+
+<section>
+  <h2>Erkannter Text</h2>
+  <div class="text"><span id="endtext"></span><span id="zwischentext" class="zwischen"></span></div>
+</section>
+
+<section>
+  <h2>Protokoll</h2>
+  <div id="protokoll"></div>
+  <button id="kopieren" class="leise">Protokoll kopieren</button>
+  <button id="leeren" class="leise">Protokoll leeren</button>
+</section>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const imHomeBildschirm = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+
+function protokoll(text) {
+  const zeit = new Date().toLocaleTimeString('de-DE');
+  $('protokoll').textContent += `[${zeit}] ${text}\n`;
+  $('protokoll').scrollTop = $('protokoll').scrollHeight;
+}
+
+// --- Geräteinfo ---
+const info = [
+  ['SpeechRecognition', !!window.SpeechRecognition],
+  ['webkitSpeechRecognition', !!window.webkitSpeechRecognition],
+  ['Vom Home-Bildschirm gestartet', imHomeBildschirm],
+  ['MediaRecorder vorhanden', typeof MediaRecorder !== 'undefined'],
+  ['Mikrofon-Zugriff (getUserMedia)', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)],
+  ['Sichere Verbindung (HTTPS)', window.isSecureContext],
+];
+for (const [name, wert] of info) {
+  const zeile = document.createElement('tr');
+  zeile.innerHTML = `<td>${name}</td><td class="${wert ? 'ja' : 'nein'}">${wert ? 'ja' : 'nein'}</td>`;
+  $('geraet').appendChild(zeile);
+}
+protokoll('Start. Modus: ' + (imHomeBildschirm ? 'Home-Bildschirm' : 'Browser') + ' | ' + navigator.userAgent);
+
+// --- Audioformat ---
+function waehleFormat() {
+  if (typeof MediaRecorder === 'undefined') return '';
+  for (const typ of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm']) {
+    if (MediaRecorder.isTypeSupported(typ)) return typ;
+  }
+  return '';
+}
+
+// --- Zustand ---
+let erkennung = null;   // aktuelle SpeechRecognition
+let aktiverKnopf = null;
+let stream = null;
+let recorder = null;
+let teile = [];
+let versuch = 0;
+
+function setzeKnoepfe(laeuft, knopf) {
+  $('knopf1').disabled = laeuft && knopf !== 'knopf1';
+  $('knopf2').disabled = laeuft && knopf !== 'knopf2';
+  $('knopf1').classList.toggle('laeuft', laeuft && knopf === 'knopf1');
+  $('knopf2').classList.toggle('laeuft', laeuft && knopf === 'knopf2');
+  $('knopf1').textContent = laeuft && knopf === 'knopf1' ? 'Stopp' : 'Erkennung starten';
+  $('knopf2').textContent = laeuft && knopf === 'knopf2' ? 'Stopp' : 'Erkennung + Aufnahme starten';
+}
+
+function starteErkennung() {
+  if (!SR) { protokoll('FEHLER: Keine Spracherkennung in diesem Browser.'); return false; }
+  $('endtext').textContent = '';
+  $('zwischentext').textContent = '';
+  const r = new SR();
+  r.lang = 'de-DE';
+  r.interimResults = true;
+  r.continuous = true;
+  r.onstart = () => protokoll('Erkennung: gestartet');
+  r.onaudiostart = () => protokoll('Erkennung: Ton kommt an');
+  r.onspeechstart = () => protokoll('Erkennung: Sprache erkannt');
+  r.onresult = e => {
+    let ende = '', zwischen = '';
+    for (let i = 0; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) ende += t; else zwischen += t;
+    }
+    $('endtext').textContent = ende;
+    $('zwischentext').textContent = zwischen;
+  };
+  r.onerror = e => protokoll('Erkennung FEHLER: ' + e.error + (e.message ? ' (' + e.message + ')' : ''));
+  r.onnomatch = () => protokoll('Erkennung: nichts verstanden');
+  r.onend = () => {
+    const text = ($('endtext').textContent + $('zwischentext').textContent).trim();
+    protokoll('Erkennung: beendet. Text: ' + (text ? '„' + text + '“' : '(leer)'));
+    if (text) {
+      const fuell = (text.match(/(?<!\p{L})(ähm|äh|ehm|öhm|hm)(?!\p{L})/giu) || []);
+      protokoll('Füllwörter im Text: ' + (fuell.length ? fuell.join(', ') : 'keine'));
+    }
+    if (erkennung === r) erkennung = null;
+    if (aktiverKnopf === 'knopf1') beende();
+  };
+  try {
+    r.start();
+  } catch (fehler) {
+    protokoll('Erkennung konnte nicht starten: ' + fehler.message);
+    return false;
+  }
+  erkennung = r;
+  return true;
+}
+
+async function starteAufnahme() {
+  if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') {
+    protokoll('FEHLER: Aufnahme wird nicht unterstützt.');
+    return false;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (fehler) {
+    protokoll('Mikrofon FEHLER: ' + fehler.name + ' ' + fehler.message);
+    return false;
+  }
+  const format = waehleFormat();
+  try {
+    recorder = format ? new MediaRecorder(stream, { mimeType: format }) : new MediaRecorder(stream);
+    var rec = recorder;
+  } catch (fehler) {
+    protokoll('MediaRecorder FEHLER: ' + fehler.message);
+    gibMikrofonFrei();
+    return false;
+  }
+  teile = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) teile.push(e.data); };
+  rec.onstop = () => {
+    const blob = new Blob(teile, { type: rec.mimeType || format || 'audio/mp4' });
+    protokoll(`Aufnahme: fertig, ${Math.round(blob.size / 1024)} KB, Format ${blob.type}`);
+    const audio = $('wiedergabe');
+    if (audio.src) URL.revokeObjectURL(audio.src);
+    audio.src = URL.createObjectURL(blob);
+    audio.hidden = false;
+    gibMikrofonFrei();
+  };
+  recorder.start();
+  protokoll('Aufnahme: gestartet, Format ' + (recorder.mimeType || format || 'Standard'));
+  return true;
+}
+
+function gibMikrofonFrei() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+}
+
+function beende() {
+  if (erkennung) { try { erkennung.stop(); } catch (_) {} }
+  if (recorder && recorder.state !== 'inactive') recorder.stop(); else gibMikrofonFrei();
+  recorder = null;
+  aktiverKnopf = null;
+  setzeKnoepfe(false);
+}
+
+$('knopf1').onclick = () => {
+  if (aktiverKnopf) { beende(); return; }
+  versuch++;
+  protokoll(`--- Versuch ${versuch}: Knopf 1 (nur Erkennung) ---`);
+  if (starteErkennung()) { aktiverKnopf = 'knopf1'; setzeKnoepfe(true, 'knopf1'); }
+};
+
+$('knopf2').onclick = async () => {
+  if (aktiverKnopf) { beende(); return; }
+  versuch++;
+  protokoll(`--- Versuch ${versuch}: Knopf 2 (Erkennung + Aufnahme) ---`);
+  aktiverKnopf = 'knopf2';
+  setzeKnoepfe(true, 'knopf2');
+  const aufnahmeOk = await starteAufnahme();
+  const erkennungOk = starteErkennung();
+  if (!aufnahmeOk && !erkennungOk) beende();
+};
+
+$('wiedergabe').onplay = () => protokoll('Wiedergabe: gestartet');
+$('wiedergabe').onerror = () => protokoll('Wiedergabe FEHLER');
+
+// App gewechselt oder Bildschirm gesperrt: alles sauber stoppen
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && aktiverKnopf) { protokoll('Seite versteckt: stoppe alles'); beende(); }
+});
+
+$('kopieren').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('protokoll').textContent);
+    protokoll('Protokoll kopiert');
+  } catch (_) {
+    const auswahl = document.createRange();
+    auswahl.selectNodeContents($('protokoll'));
+    getSelection().removeAllRanges();
+    getSelection().addRange(auswahl);
+    protokoll('Kopieren nicht erlaubt: Text ist markiert, bitte selbst kopieren');
+  }
+};
+$('leeren').onclick = () => { $('protokoll').textContent = ''; versuch = 0; };
+</script>
+</body>
+</html>

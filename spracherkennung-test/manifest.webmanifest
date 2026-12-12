@@ -1,0 +1,11 @@
+{
+  "name": "Spracherkennungs-Test",
+  "short_name": "Sprachtest",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "de",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": []
+}
