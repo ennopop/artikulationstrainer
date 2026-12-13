@@ -40,3 +40,10 @@ test('Auswahl: Randfälle und Liste bleibt unverändert', () => {
   assert.deepEqual(waehle([], '2026-12-12', 2), []);
   assert.equal(waehle(L, '2026-12-12', 9).length, 5);
 });
+
+import { lokalesDatum } from '../js/plan.js';
+
+test('lokales Datum als YYYY-MM-DD', () => {
+  assert.equal(lokalesDatum(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
+  assert.equal(lokalesDatum(new Date(2026, 11, 31, 0, 1)), '2026-12-31');
+});

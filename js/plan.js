@@ -57,3 +57,9 @@ export function serie(tage, heute) {
   }
   return zaehler;
 }
+
+// Heutiges Datum als lokaler Kalendertag YYYY-MM-DD (nicht UTC: kurz nach Mitternacht zählt schon der neue Tag).
+export function lokalesDatum(d = new Date()) {
+  const zwei = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
+}

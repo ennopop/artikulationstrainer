@@ -127,3 +127,42 @@ main {
 .meldung:empty { display: none; }
 .karte .knopf { margin-top: 12px; }
 audio { width: 100%; margin-top: 10px; }
+
+/* Trainingsablauf */
+.knopf.zweit { background: transparent; color: var(--akzent); border: 1px solid var(--akzent); }
+.aktionen { display: flex; gap: 10px; margin-top: 16px; }
+.aktionen .knopf { flex: 1; }
+.schrittkopf { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .95rem; color: var(--leise); }
+.uhr { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+.uhr.vorbei { color: var(--akzent); }
+.balken { height: 4px; background: var(--linie); border-radius: 2px; margin: 8px 0 16px; overflow: hidden; }
+.balken div { height: 100%; background: var(--akzent); }
+.schritt-inhalt > p.leise { margin: 0 0 12px; }
+.ablauf { margin: 8px 0 12px; padding-left: 1.3em; }
+.ablauf li { padding: 4px 0; }
+.ablauf li span:last-child { float: right; }
+.serie { font-weight: 600; margin: 8px 0 !important; }
+.lesetext p { font-size: 1.15rem; line-height: 1.6; }
+.tempo { margin: 10px 0 0 !important; }
+.tempo:empty { display: none; }
+.stufe-gut { color: #2e7d32; }
+.stufe-langsam, .stufe-schnell, .stufe-unplausibel { color: #b26a00; }
+@media (prefers-color-scheme: dark) {
+  .stufe-gut { color: #81c784; }
+  .stufe-langsam, .stufe-schnell, .stufe-unplausibel { color: #ffb74d; }
+}
+.aufnahme-zeit { margin: 10px 0 0; font-variant-numeric: tabular-nums; color: #c62828; font-weight: 600; }
+.aufnahme-zeit:empty { display: none; }
+.karte .aufnahme .knopf { margin-top: 0; }
+.denkzeit { font-size: 1.6rem; font-weight: 700; text-align: center; margin: 8px 0; }
+.punkt { border: 0; margin: 0 0 14px; padding: 0; }
+.punkt legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.wahl { display: flex; gap: 8px; }
+.wahl button {
+  flex: 1; min-height: 48px; border-radius: 10px; border: 1px solid var(--linie);
+  background: var(--karte); color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.wahl button[aria-pressed="true"] { background: var(--akzent); color: var(--akzent-text); border-color: var(--akzent); }
+.meldung.fehler { color: #c62828; }
+.fertig h2 { font-size: 1.4rem; }
+.fertig p { margin: 6px 0 0; }
