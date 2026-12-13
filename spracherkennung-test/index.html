@@ -57,6 +57,15 @@
 <section>
   <h2>Knopf 2: Erkennung und Aufnahme gleichzeitig</h2>
   <button id="knopf2">Erkennung + Aufnahme starten</button>
+</section>
+
+<section>
+  <h2>Knopf 3: Nur Aufnahme (ohne Erkennung)</h2>
+  <button id="knopf3">Aufnahme starten</button>
+</section>
+
+<section>
+  <h2>Letzte Aufnahme</h2>
   <audio id="wiedergabe" controls hidden></audio>
 </section>
 
@@ -98,7 +107,7 @@ for (const [name, wert] of info) {
   zeile.innerHTML = `<td>${name}</td><td class="${wert ? 'ja' : 'nein'}">${wert ? 'ja' : 'nein'}</td>`;
   $('geraet').appendChild(zeile);
 }
-protokoll('Start. Modus: ' + (imHomeBildschirm ? 'Home-Bildschirm' : 'Browser') + ' | ' + navigator.userAgent);
+protokoll('Start (Testseite Version 2). Modus: ' + (imHomeBildschirm ? 'Home-Bildschirm' : 'Browser') + ' | ' + navigator.userAgent);
 
 // --- Audioformat ---
 function waehleFormat() {
@@ -116,14 +125,15 @@ let stream = null;
 let recorder = null;
 let teile = [];
 let versuch = 0;
+let aufnahmeBeginn = 0;
 
+const KNOPFTEXT = { knopf1: 'Erkennung starten', knopf2: 'Erkennung + Aufnahme starten', knopf3: 'Aufnahme starten' };
 function setzeKnoepfe(laeuft, knopf) {
-  $('knopf1').disabled = laeuft && knopf !== 'knopf1';
-  $('knopf2').disabled = laeuft && knopf !== 'knopf2';
-  $('knopf1').classList.toggle('laeuft', laeuft && knopf === 'knopf1');
-  $('knopf2').classList.toggle('laeuft', laeuft && knopf === 'knopf2');
-  $('knopf1').textContent = laeuft && knopf === 'knopf1' ? 'Stopp' : 'Erkennung starten';
-  $('knopf2').textContent = laeuft && knopf === 'knopf2' ? 'Stopp' : 'Erkennung + Aufnahme starten';
+  for (const id of Object.keys(KNOPFTEXT)) {
+    $(id).disabled = laeuft && knopf !== id;
+    $(id).classList.toggle('laeuft', laeuft && knopf === id);
+    $(id).textContent = laeuft && knopf === id ? 'Stopp' : KNOPFTEXT[id];
+  }
 }
 
 function starteErkennung() {
@@ -179,6 +189,13 @@ async function starteAufnahme() {
     protokoll('Mikrofon FEHLER: ' + fehler.name + ' ' + fehler.message);
     return false;
   }
+  const spur = stream.getAudioTracks()[0];
+  if (spur) {
+    protokoll(`Mikrofon: ${spur.label || 'ohne Namen'}, Zustand ${spur.readyState}, stumm ${spur.muted}`);
+    spur.onmute = () => protokoll('Mikrofon: stumm geschaltet (vom System)');
+    spur.onunmute = () => protokoll('Mikrofon: wieder aktiv');
+    spur.onended = () => protokoll('Mikrofon: beendet');
+  }
   const format = waehleFormat();
   try {
     recorder = format ? new MediaRecorder(stream, { mimeType: format }) : new MediaRecorder(stream);
@@ -192,13 +209,15 @@ async function starteAufnahme() {
   rec.ondataavailable = e => { if (e.data && e.data.size) teile.push(e.data); };
   rec.onstop = () => {
     const blob = new Blob(teile, { type: rec.mimeType || format || 'audio/mp4' });
-    protokoll(`Aufnahme: fertig, ${Math.round(blob.size / 1024)} KB, Format ${blob.type}`);
+    const sek = ((Date.now() - aufnahmeBeginn) / 1000).toFixed(1);
+    protokoll(`Aufnahme: fertig, ${sek} s, ${Math.round(blob.size / 1024)} KB (${blob.size} Bytes), Format ${blob.type}`);
     const audio = $('wiedergabe');
     if (audio.src) URL.revokeObjectURL(audio.src);
     audio.src = URL.createObjectURL(blob);
     audio.hidden = false;
     gibMikrofonFrei();
   };
+  aufnahmeBeginn = Date.now();
   recorder.start();
   protokoll('Aufnahme: gestartet, Format ' + (recorder.mimeType || format || 'Standard'));
   return true;
@@ -234,8 +253,19 @@ $('knopf2').onclick = async () => {
   if (!aufnahmeOk && !erkennungOk) beende();
 };
 
+$('knopf3').onclick = async () => {
+  if (aktiverKnopf) { beende(); return; }
+  versuch++;
+  protokoll(`--- Versuch ${versuch}: Knopf 3 (nur Aufnahme) ---`);
+  aktiverKnopf = 'knopf3';
+  setzeKnoepfe(true, 'knopf3');
+  if (!(await starteAufnahme())) beende();
+};
+
 $('wiedergabe').onplay = () => protokoll('Wiedergabe: gestartet');
 $('wiedergabe').onerror = () => protokoll('Wiedergabe FEHLER');
+$('wiedergabe').onended = () => protokoll('Wiedergabe: bis zum Ende gelaufen');
+document.addEventListener('visibilitychange', () => protokoll(document.hidden ? 'Seite versteckt' : 'Seite wieder sichtbar'));
 
 // App gewechselt oder Bildschirm gesperrt: alles sauber stoppen
 document.addEventListener('visibilitychange', () => {
