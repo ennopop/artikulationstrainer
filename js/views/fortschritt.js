@@ -30,7 +30,7 @@ export function zeigeFortschritt(element, datum = lokalesDatum()) {
     element.innerHTML = `
       <div class="kacheln">
         <div class="karte kachel"><span class="gross">${n}</span><span class="leise">${n === 1 ? 'Tag' : 'Tage'} Serie</span></div>
-        <div class="karte kachel"><span class="gross">${a.tage}</span><span class="leise">Trainingstage</span></div>
+        <div class="karte kachel"><span class="gross">${a.tage}</span><span class="leise">${a.tage === 1 ? 'Trainingstag' : 'Trainingstage'}</span></div>
       </div>
       <div class="karte">
         <h2>Selbstcheck</h2>
