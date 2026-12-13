@@ -1,19 +1,67 @@
 // Alle Trainingsinhalte. Du-Form, Alltag aus der Palettenkommissionierung.
-// Keine echten Namen, keine Firmendaten.
+// Keine echten Namen, keine Firmendaten (Namen in Beispielen sind erfunden).
 
-export const AUFWAERMEN = [
-  { id: 'a01', titel: 'Bauchatmung', text: 'Hand auf den Bauch. Durch die Nase einatmen, bis sich der Bauch hebt (4 Sekunden). Auf „sss“ langsam ausatmen (8 Sekunden). 5 Mal.' },
-  { id: 'a02', titel: 'Lippenflattern', text: 'Lippen locker lassen und Luft durchblasen, bis sie flattern wie bei einem Pferd. Dabei einen Ton summen, erst tief, dann hoch. 20 Sekunden.' },
-  { id: 'a03', titel: 'Zungenkreisen', text: 'Mund geschlossen. Mit der Zunge außen an den Zähnen entlang kreisen: 5 Mal rechts herum, 5 Mal links herum.' },
-  { id: 'a04', titel: 'Korken-Übung', text: 'Einen Finger quer zwischen die Zähne nehmen (oder einen Korken). So deutlich wie möglich lesen: „Die Palette steht bereit, der Stapler kommt gleich.“ Danach ohne Finger wiederholen und den Unterschied hören.' },
-  { id: 'a05', titel: 'Zungenbrecher: Fischers Fritz', text: 'Fischers Fritz fischt frische Fische, frische Fische fischt Fischers Fritz. Erst langsam und überdeutlich, dann schneller. 3 Mal.' },
-  { id: 'a06', titel: 'Zungenbrecher: Blaukraut', text: 'Blaukraut bleibt Blaukraut und Brautkleid bleibt Brautkleid. Erst langsam, dann schneller. Jedes „t“ am Ende hörbar.' },
-  { id: 'a07', titel: 'Zungenbrecher: Zwischen zwei Zwetschgenzweigen', text: 'Zwischen zwei Zwetschgenzweigen zwitschern zwei Schwalben. Langsam beginnen, das „z“ scharf sprechen. 3 Mal.' },
-  { id: 'a08', titel: 'Zungenbrecher: Gang und Stapler', text: 'Im Gang acht stapelt der Stapler acht Paletten akkurat. Achte auf „ng“ und die harten „t“. 3 Mal, jedes Mal etwas schneller.' },
-  { id: 'a09', titel: 'Kauen und summen', text: 'Mit lockerem Kiefer übertrieben kauen, als hättest du einen großen Bissen im Mund. Dabei „mmm“ summen. 20 Sekunden. Das lockert Kiefer und Stimme.' },
-  { id: 'a10', titel: 'Vokale strecken', text: 'Mit großer Mundbewegung: „a – e – i – o – u“. Bei jedem Vokal den Mund deutlich anders formen. 5 Durchgänge, dann rückwärts.' },
-  { id: 'a11', titel: 'Endsilben-Treppe', text: 'Deutlich, mit hörbarem Ende: laden, geladen, Ladungen. Packen, gepackt, Packstücke. Prüfen, geprüft, Prüfungen. Kein Ende verschlucken.' },
-  { id: 'a12', titel: 'Zungenbrecher: Klitzekleine Kinder', text: 'Klitzekleine Kinder können keine kleinen Kirschkerne knacken. Die „k“ kurz und knackig, ohne Hast. 3 Mal.' },
+// Stufen der Übungsbibliothek: vom Lockern über Laute und Silben bis zum freien Sprechen.
+export const STUFEN = [
+  { id: 'lockern', titel: 'Haltung und Lockern' },
+  { id: 'atmen', titel: 'Atmung' },
+  { id: 'stimme', titel: 'Stimme und Resonanz' },
+  { id: 'silben', titel: 'Silben' },
+  { id: 'woerter', titel: 'Wörter' },
+  { id: 'saetze', titel: 'Sätze und Zungenbrecher' },
+  { id: 'text', titel: 'Text' },
+  { id: 'frei', titel: 'Freies Sprechen' },
+];
+
+export const UEBUNGEN = [
+  // Haltung und Lockern
+  { id: 'u-stand', stufe: 'lockern', titel: 'Stabiler Stand', text: 'Füße hüftbreit, Gewicht auf beiden Beinen, Knie locker. Kopf aufrecht, als zöge ein Faden am Scheitel. So stehst du auch bei jeder Ansage.' },
+  { id: 'u-schultern', stufe: 'lockern', titel: 'Schultern und Nacken lösen', text: 'Schultern 5 Mal hoch zu den Ohren ziehen und fallen lassen. Dann den Kopf langsam zur rechten und zur linken Schulter neigen, je 3 Atemzüge.' },
+  { id: 'u-kiefer', stufe: 'lockern', titel: 'Kiefer lockern', text: 'Unterkiefer locker hängen lassen, Mund leicht offen. Den Kiefer sanft nach links und rechts bewegen, 20 Sekunden. Nichts drücken, nichts erzwingen.' },
+  { id: 'u-lippen', stufe: 'lockern', titel: 'Lippenflattern', text: 'Luft durch lockere Lippen blasen, bis sie flattern: „brrr“. Dabei einen Ton summen, erst tief, dann hoch. 20 Sekunden.' },
+  { id: 'u-zunge', stufe: 'lockern', titel: 'Zunge kreisen', text: 'Mund geschlossen. Mit der Zunge außen an den Zähnen entlang kreisen, 5 Mal rechts, 5 Mal links. Dann Zunge seitlich und auf und ab bewegen.' },
+  { id: 'u-kauen', stufe: 'lockern', titel: 'Kauen und summen', text: 'Mit lockerem Kiefer übertrieben kauen, als hättest du einen großen Bissen im Mund. Dabei „mmm“ summen. 20 Sekunden.' },
+  // Atmung
+  { id: 'u-f-atmung', stufe: 'atmen', titel: 'Ausatmen auf „f“', text: '4 Sekunden durch die Nase einatmen, der Bauch hebt sich. 8 Sekunden gleichmäßig auf „fffff“ ausatmen. 10 Mal. Schultern bleiben unten.' },
+  { id: 'u-s-atmung', stufe: 'atmen', titel: 'Ausatmen auf „s“', text: 'Wie bei „f“, aber auf ein scharfes „sssss“. Versuche, das Ausatmen bis 12 Sekunden zu verlängern, ohne zu pressen.' },
+  { id: 'u-bauch', stufe: 'atmen', titel: 'Bauchatmung im Liegen', text: 'Auf dem Rücken liegen, ein Buch auf dem Bauch. Beim Einatmen hebt sich das Buch, beim Ausatmen sinkt es. 2 Minuten, am besten abends.' },
+  { id: 'u-zaehlen', stufe: 'atmen', titel: 'Zählen auf einem Atem', text: 'Tief einatmen, dann ruhig und deutlich zählen: „eins, zwei, drei …“. Wie weit kommst du, ohne zu hetzen? Ziel: über 20.' },
+  // Stimme und Resonanz
+  { id: 'u-summen', stufe: 'stimme', titel: 'Summen auf „m“', text: 'Lippen locker geschlossen, auf „mmm“ summen, bis Lippen und Nase leicht kribbeln. Erst in Sprechhöhe, dann etwas tiefer. 30 Sekunden.' },
+  { id: 'u-summen-silbe', stufe: 'stimme', titel: 'Vom Summen in die Silbe', text: 'Summen und dann öffnen: „mmmma – mmmme – mmmmi – mmmmo – mmmmu“. Der Klang soll so voll bleiben wie beim Summen.' },
+  { id: 'u-strohhalm', stufe: 'stimme', titel: 'Strohhalm', text: 'Einen Ton durch einen Strohhalm summen. Dann mit der Stimme langsam hoch und runter gleiten, wie eine Sirene. Zum Schluss eine kleine Melodie. Das entlastet die Stimme.' },
+  // Silben
+  { id: 'u-ptk', stufe: 'silben', titel: 'Harte Konsonanten', text: '„ptk“, „pep“, „tet“, „kek“ überdeutlich sprechen, je 10 Mal. Die Laute kurz und knackig, mit hörbarem Luftstoß.' },
+  { id: 'u-vokale', stufe: 'silben', titel: 'Vokalreihe', text: '„ma – me – mi – mo – mu“. Beim „a“ den Mund weit öffnen, beim „i“ breit ziehen, beim „u“ die Lippen spitzen. 5 Durchgänge, dann rückwärts.' },
+  { id: 'u-pataka', stufe: 'silben', titel: 'Silbenkette pa-ta-ka', text: '„pa-ta-ka, pa-ta-ka …“ erst langsam und gleichmäßig, dann schneller. Nur so schnell, wie jede Silbe noch sauber klingt.' },
+  { id: 'u-badaga', stufe: 'silben', titel: 'Silbenkette ba-da-ga', text: 'Wie pa-ta-ka, aber weich: „ba-da-ga“. Danach im Wechsel: „pa-ba, ta-da, ka-ga“. Hör auf den Unterschied zwischen hart und weich.' },
+  // Wörter
+  { id: 'u-endungen', stufe: 'woerter', titel: 'Endungen vollständig', text: 'Mit hörbarem Ende: laden, geladen, Ladungen. Packen, gepackt, Packstücke. Prüfen, geprüft, Prüfungen. Kein „-en“ verschlucken.' },
+  { id: 'u-haeufungen', stufe: 'woerter', titel: 'Konsonanten-Häufungen', text: 'Langsam und vollständig: Obstkiste, Herbststurm, Wechselschicht, Nachschubzone, Schrumpfschlauch, Strichcodescanner. Jeder Laut zählt.' },
+  { id: 'u-lagerwoerter', stufe: 'woerter', titel: 'Wörter aus dem Lager', text: 'Kommissionierung, Ladungssicherung, Nachschub, Gitterbox, Wareneingang, Rampenbelegung. Erst Silbe für Silbe, dann flüssig.' },
+  // Sätze und Zungenbrecher
+  { id: 'u-fischers', stufe: 'saetze', titel: 'Fischers Fritz', text: 'Fischers Fritz fischt frische Fische, frische Fische fischt Fischers Fritz. Erst langsam, nur so schnell wie fehlerfrei.' },
+  { id: 'u-blaukraut', stufe: 'saetze', titel: 'Blaukraut', text: 'Blaukraut bleibt Blaukraut und Brautkleid bleibt Brautkleid. Jedes „t“ am Ende hörbar.' },
+  { id: 'u-zwetschgen', stufe: 'saetze', titel: 'Zwetschgenzweige', text: 'Zwischen zwei Zwetschgenzweigen zwitschern zwei Schwalben. Das „z“ scharf, das Tempo ruhig.' },
+  { id: 'u-gang-acht', stufe: 'saetze', titel: 'Gang acht', text: 'Im Gang acht stapelt der Stapler acht Paletten akkurat. Achte auf „ng“ und die harten „t“.' },
+  { id: 'u-kirschkerne', stufe: 'saetze', titel: 'Kirschkerne', text: 'Klitzekleine Kinder können keine kleinen Kirschkerne knacken. Die „k“ kurz und knackig.' },
+  // Text
+  { id: 'u-ueberdeutlich', stufe: 'text', titel: 'Überdeutliches Lesen', text: 'Einen Text laut lesen und bewusst übertreiben: jeder Konsonant, jede Endung, weite Vokale. Das ist die am besten belegte Übung für mehr Verständlichkeit.' },
+  { id: 'u-betonung', stufe: 'text', titel: 'Betonung', text: 'Einen Satz fünfmal sprechen und jedes Mal ein anderes Wort betonen: „Wir fangen heute mit Gang drei an.“ Wie ändert sich die Bedeutung?' },
+  { id: 'u-sinnabschnitte', stufe: 'text', titel: 'In Sinnabschnitten sprechen', text: 'Einen Text in Sinnabschnitte teilen und nach jedem Abschnitt kurz atmen. Nicht nach Zeilen sprechen, sondern nach Gedanken.' },
+  { id: 'u-korken', stufe: 'text', titel: 'Korken', text: 'Einen Korken nur sanft zwischen die Vorderzähne nehmen, nicht festbeißen. Einen kurzen Text deutlich lesen, dann denselben ohne Korken und beide Aufnahmen vergleichen. Höchstens 3 bis 5 Minuten. Bei Kieferschmerz, Halskratzen oder rauer Stimme sofort aufhören.' },
+  // Freies Sprechen
+  { id: 'u-fuenfsatz', stufe: 'frei', titel: 'Fünfsatz', text: 'In fünf Sätzen sprechen: 1. Einstieg, 2. bis 4. drei Schritte zur Begründung, 5. Zielsatz. Zum Beispiel zu: „Warum prüfen wir jede Palette zweimal?“' },
+  { id: 'u-sechzig', stufe: 'frei', titel: '60 Sekunden zu einer Frage', text: 'Eine Frage ziehen, 10 Sekunden nachdenken, 60 Sekunden frei sprechen. Das Wichtigste zuerst, dann ein Beispiel, dann ein Schlusssatz.' },
+  { id: 'u-pause-statt-aeh', stufe: 'frei', titel: 'Pause statt „äh“', text: 'Frei zu einem Thema sprechen und jedes Mal, wenn ein „äh“ kommen will, stattdessen schweigen und einatmen. Die Pause wirkt sicherer als das „äh“.' },
+];
+
+// Feste Übungssätze aus dem Bauplan, erst langsam, dann flüssig.
+export const UEBUNGSSAETZE = [
+  { id: 's-paul', titel: 'P', text: 'Paul packt pünktlich pralle Paletten.' },
+  { id: 's-tina', titel: 'T', text: 'Tina tippt die Touren tatsächlich täglich.' },
+  { id: 's-kurt', titel: 'K', text: 'Kurt kontrolliert die kleinen Kisten kurz.' },
+  { id: 's-sechs', titel: 'S/Sch', text: 'Sechs Stapler stehen still vor sechs schmalen Schleusen.' },
 ];
 
 export const LESETEXTE = [
@@ -102,17 +150,110 @@ export const ANSAGEN = [
 ];
 
 export const LEKTIONEN = [
-  { id: 'k01', titel: 'Zwerchfellatmung', text: 'Eine ruhige, tragende Stimme kommt aus dem Bauch, nicht aus der Brust. Atme so ein, dass sich der Bauch hebt und die Schultern unten bleiben. Beim Sprechen strömt die Luft gleichmäßig aus. So hast du genug Luft für ganze Sätze und klingst entspannt statt gepresst. Übe es im Liegen: Ein Buch auf dem Bauch sollte sich beim Einatmen heben.' },
-  { id: 'k02', titel: 'Endsilben sprechen', text: 'Viele verschlucken die Enden: „mach’n“ statt „machen“, „ham“ statt „haben“. Gerade die Enden tragen aber oft die Bedeutung: „gepackt“ oder „packen“, „Palette“ oder „Paletten“. Sprich jede Endsilbe hörbar aus, besonders „-en“, „-t“ und „-ung“. Das wirkt nicht steif, sondern klar.' },
-  { id: 'k03', titel: 'Pausen setzen', text: 'Eine Pause wirkt nicht unsicher, sondern souverän. Wer eine Sekunde schweigt, zeigt: Ich weiß, was ich sage, und ich lasse es wirken. Setze eine Pause vor der wichtigsten Aussage und eine danach. In der Pause atmest du ein, statt „äh“ zu sagen.' },
+  { id: 'k01', titel: 'Zwerchfellatmung', text: 'Eine ruhige, tragende Stimme kommt aus dem Bauch, nicht aus der Brust. Atme so ein, dass sich der Bauch hebt und die Schultern unten bleiben. Beim Sprechen strömt die Luft gleichmäßig aus. So hast du genug Luft für ganze Sätze und klingst entspannt statt gepresst.' },
+  { id: 'k02', titel: 'Endsilben sprechen', text: 'Viele verschlucken die Enden: „mach’n“ statt „machen“, „ham“ statt „haben“. Gerade die Enden tragen aber oft die Bedeutung: „gepackt“ oder „packen“, „Palette“ oder „Paletten“. Sprich jede Endsilbe hörbar aus, besonders „-en“, „-t“ und „-ung“.' },
+  { id: 'k03', titel: 'Pause statt „äh“', text: 'Eine Pause wirkt nicht unsicher, sondern souverän: Zuhörer halten Sprecher, die schweigen statt „äh“ zu sagen, für kompetenter. Setze eine Pause vor der wichtigsten Aussage und eine danach. In der Pause atmest du ein.' },
   { id: 'k04', titel: 'Tempo', text: 'Unter Druck werden die meisten schneller. Ein guter Richtwert für Ansagen sind 110 bis 150 Wörter pro Minute. Langsamer wirkt ruhiger und wird in einer lauten Halle besser verstanden. Wenn du merkst, dass du hetzt: kurze Pause, einatmen, langsamer weiter.' },
-  { id: 'k05', titel: 'Stimme am Satzende senken', text: 'Geht die Stimme am Ende nach oben, klingt jeder Satz wie eine Frage: „Wir fangen in Gang drei an?“ Geht sie nach unten, klingt er wie eine Entscheidung: „Wir fangen in Gang drei an.“ Bei Anweisungen senkst du die Stimme am Ende bewusst ab und machst danach eine kurze Pause.' },
+  { id: 'k05', titel: 'Stimme senken: früh und am Satzende', text: 'Geht die Stimme am Ende nach oben, klingt jeder Satz wie eine Frage. Geht sie nach unten, klingt er wie eine Entscheidung. Und schon am Anfang zählt es: In Studien mit Kleingruppen wirkten Personen, deren Stimme früh im Gespräch ruhiger und tiefer wurde, einflussreicher. Setz deshalb gleich den ersten Satz ruhig und tief an.' },
   { id: 'k06', titel: 'Das Wichtigste zuerst', text: 'Fang mit der Kernaussage an, nicht mit der Vorgeschichte. Erst „Gang fünf ist bis zehn Uhr gesperrt“, dann der Grund. Wer zuhört, behält den ersten Satz am besten. Die Erklärung kommt danach, und oft reicht ein Satz.' },
-  { id: 'k07', titel: 'Füllwörter weglassen', text: 'Wörter wie „äh“, „halt“, „sozusagen“ oder „irgendwie“ füllen die Stille, schwächen aber die Aussage. Der Trick ist nicht, sie zu unterdrücken, sondern sie durch eine Pause zu ersetzen. Hör deine Aufnahmen an und achte darauf, wo sie auftauchen. Meist ist es am Satzanfang.' },
+  { id: 'k07', titel: 'Füllwörter erkennen', text: 'Wörter wie „äh“, „halt“, „sozusagen“ füllen die Stille, schwächen aber die Aussage. Der Trick ist nicht, sie zu unterdrücken, sondern sie durch eine Pause zu ersetzen. Zähl sie beim Anhören deiner Aufnahmen mit dem „äh“-Knopf. Meist tauchen sie am Satzanfang auf.' },
   { id: 'k08', titel: 'Ansage mit „Wer, was, bis wann“', text: 'Eine klare Anweisung beantwortet drei Fragen: Wer macht es? Was genau? Bis wann? Zum Beispiel: „Ali und Sven, ihr übernehmt die Tour nach Hamburg. Fertig bis halb zehn.“ Fehlt einer der drei Teile, fühlt sich niemand zuständig oder es wird zu spät.' },
   { id: 'k09', titel: 'Blick und Haltung', text: 'Stell dich vor einer Ansage gerade hin, beide Füße fest am Boden, die Hände ruhig. Warte, bis du die Aufmerksamkeit hast. Schau beim Sprechen die Leute an, nicht auf den Boden oder den Scanner. Ruhige Haltung wirkt stärker als eine laute Stimme.' },
-  { id: 'k10', titel: 'Weichmacher erkennen', text: 'Sätze wie „Könntet ihr vielleicht mal …“ oder „Ich glaube, wir sollten eventuell …“ klingen höflich, machen aber aus einer Anweisung eine Bitte, die man ablehnen kann. Freundlich und klar geht beides: „Bitte räumt den Gang bis zehn Uhr frei.“ Weichmacher sind nicht verboten, aber bei Anweisungen fehl am Platz.' },
+  { id: 'k10', titel: 'Weichmacher erkennen', text: 'Sätze wie „Könntet ihr vielleicht mal …“ oder „Ich glaube, wir sollten eventuell …“ klingen höflich, machen aber aus einer Anweisung eine Bitte, die man ablehnen kann. Freundlich und klar geht beides: „Bitte räumt den Gang bis zehn Uhr frei.“' },
+  { id: 'k11', titel: 'Der Fünfsatz', text: 'Ein klassisches Werkzeug aus dem Redetraining: Einstieg, drei Schritte zur Begründung, Zielsatz. Beispiel: „Wir prüfen ab heute jede Palette zweimal. Erstens … Zweitens … Drittens … Deshalb: zweimal prüfen, dann ans Tor.“ So bleibt jede Ansage auf Kurs.' },
+  { id: 'k12', titel: 'Rückfrage anbieten', text: 'Nach einer Anweisung eine echte Rückfrage anbieten: „Was ist dafür noch unklar?“ Das ist keine Schwäche. Es zeigt, dass du Klarheit willst, und du merkst früh, ob alles angekommen ist. Wichtig: danach wirklich kurz warten.' },
+  { id: 'k13', titel: 'Nicht nur hart klingen', text: 'Klar heißt nicht kalt. Je nach Lage kommt eine vorsichtigere, wärmere Sprache besser an, etwa bei Kritik oder wenn jemand überlastet ist. Die Regel: freundlich im Ton, klar in der Sache. Weichmacher streichen, Wärme behalten.' },
+  { id: 'k14', titel: 'Was wirklich hilft', text: 'Am besten belegt ist bewusst überdeutliches Sprechen: In einer Studie stieg die Verständlichkeit dadurch um rund 26 Prozentpunkte. Mundgymnastik ohne Laute ist dagegen nicht nachgewiesen. Deshalb endet jedes Training im echten Sprechen.' },
+  { id: 'k15', titel: 'Korkenübung richtig', text: 'Den Korken nur sanft halten, nicht festbeißen, höchstens 3 bis 5 Minuten. Danach denselben Text ohne Korken sprechen und beide Aufnahmen vergleichen. Bei Kieferschmerz, Halskratzen oder rauer Stimme abbrechen. Manche Trainer raten ganz ab, weil der Kiefer versteifen kann.' },
+  { id: 'k16', titel: 'Wann zur Logopädie', text: 'Dieses Training ist für gesunde Sprecher. Wer einen bestimmten Laut dauerhaft falsch bildet, etwa ein „s“ oder „sch“, sollte das zuerst bei einer Logopädin oder einem Logopäden abklären lassen. Sonst übt man leicht ein ungünstiges Muster ein.' },
+  { id: 'k17', titel: 'Zweites Ohr', text: 'Das eigene Ohr allein genügt nicht. Frag ab und zu eine Person, der du vertraust, ob sie dich besser versteht als vor ein paar Wochen. Spiel ihr ruhig deine erste und deine neueste Vergleichsaufnahme vor.' },
 ];
 
-// Immer derselbe Text für die monatliche Referenzaufnahme.
-export const REFERENZTEXT = 'Guten Morgen zusammen. Heute haben wir drei Schwerpunkte. Erstens: Die Touren nach Norden haben Vorrang, die ersten Lkw stehen um sieben Uhr an der Rampe. Zweitens: Wir prüfen jede Artikelnummer, bevor wir greifen. Drittens: Fußwege und Staplerwege bleiben getrennt, ohne Ausnahme. Gang fünf ist bis zehn Uhr gesperrt. Wer Fragen hat, kommt direkt zu mir. Danke, und jetzt legen wir los.';
+// Fester Text für die wöchentliche Vergleichsaufnahme (Ausgangstext aus dem Bauplan, Namen erfunden).
+export const AUSGANGSTEXT = 'Guten Morgen zusammen. Heute haben wir drei große Touren, die bis vierzehn Uhr raus müssen. Wir fangen mit den Paletten für den Süden an, danach kommt die Nordtour. Bitte prüft jede Palette zweimal, bevor sie an das Tor geht. Wenn etwas fehlt oder beschädigt ist, sagt mir sofort Bescheid. Alex übernimmt die Kontrolle am Tor, Sam hilft in der Nachschubzone. Habt ihr dazu noch Fragen? Dann los, und achtet aufeinander.';
+
+// Immer dieselbe Frage für die 60-Sekunden-Antwort der Vergleichsaufnahme.
+export const VERGLEICHSFRAGE = 'Wie sieht für dich ein guter Schichtstart aus? Sprich 60 Sekunden frei darüber.';
+
+// Vier-Wochen-Plan (Vorschlag aus dem Bauplan). Danach beginnt er von vorn.
+export const WOCHENPLAN = [
+  { nr: 1, schwerpunkt: 'Ausgangsaufnahme, Haltung, Atmung, Lockern', alltag: 'Eine Nachricht bewusst langsam sprechen' },
+  { nr: 2, schwerpunkt: 'Konsonanten, Vokale, Endungen', alltag: 'Eine Ansage mit vollständigen Endungen' },
+  { nr: 3, schwerpunkt: 'Zungenbrecher, Lesen, Tempo und Pausen', alltag: 'Im Meeting nach jedem Kernsatz pausieren' },
+  { nr: 4, schwerpunkt: 'Freies Sprechen, Betonung, Abschlussaufnahme', alltag: 'Eine kurze Teamansprache ohne Ablesen' },
+];
+
+// Jeden Tag eine echte Situation, abends abhaken. Je Woche des Plans sieben Aufträge.
+export const ALLTAGSAUFTRAEGE = [
+  { id: 'a1-1', woche: 1, titel: 'Langsame Sprachnachricht', text: 'Sprich heute eine Sprachnachricht bewusst langsam, mit einer Pause nach jedem Satz.' },
+  { id: 'a1-2', woche: 1, titel: 'Stand vor der Ansage', text: 'Stell dich vor der ersten Ansage heute bewusst hin: Füße fest, Schultern locker, einmal tief atmen.' },
+  { id: 'a1-3', woche: 1, titel: 'Erst atmen', text: 'Atme vor jeder Antwort an deinen Vorgesetzten einmal ruhig aus, bevor du sprichst.' },
+  { id: 'a1-4', woche: 1, titel: 'Telefonat im Ruhetempo', text: 'Führe ein Telefonat heute spürbar langsamer als sonst. Achte darauf, ob jemand nachfragen muss.' },
+  { id: 'a1-5', woche: 1, titel: 'Ein Satz weniger', text: 'Sag bei einer Erklärung heute einen Satz weniger als sonst. Kürzer, ruhiger, klarer.' },
+  { id: 'a1-6', woche: 1, titel: 'Lockere Schultern', text: 'Prüf dreimal am Tag deine Schultern. Hochgezogen? Fallen lassen und ausatmen.' },
+  { id: 'a1-7', woche: 1, titel: 'Langsamer Gruß', text: 'Begrüß dein Team heute langsam und deutlich, mit Blick in die Runde.' },
+  { id: 'a2-1', woche: 2, titel: 'Vollständige Endungen', text: 'Mach heute eine Ansage und sprich jede Endung vollständig: „machen“, nicht „mach’n“.' },
+  { id: 'a2-2', woche: 2, titel: 'Zahlen klar', text: 'Sprich heute alle Zahlen und Uhrzeiten überdeutlich: Gangnummern, Torzeiten, Mengen.' },
+  { id: 'a2-3', woche: 2, titel: 'Namen deutlich', text: 'Sprich heute jeden Namen deutlich aus, wenn du jemanden ansprichst.' },
+  { id: 'a2-4', woche: 2, titel: 'Harte Konsonanten', text: 'Achte heute bei einer Anweisung auf die harten Laute: p, t, k am Wortende hörbar.' },
+  { id: 'a2-5', woche: 2, titel: 'Weite Vokale', text: 'Öffne heute bei einer Ansage bewusst den Mund weiter, besonders beim „a“.' },
+  { id: 'a2-6', woche: 2, titel: 'Nachfragen zählen', text: 'Zähl heute, wie oft jemand „Was?“ oder „Wie bitte?“ fragt. Weniger als sonst?' },
+  { id: 'a2-7', woche: 2, titel: 'Überdeutlich in der Halle', text: 'Sprich heute eine Anweisung in der lauten Halle bewusst überdeutlich statt lauter.' },
+  { id: 'a3-1', woche: 3, titel: 'Pause nach dem Kernsatz', text: 'Mach im nächsten Meeting nach jedem Kernsatz eine kurze Pause.' },
+  { id: 'a3-2', woche: 3, titel: 'Pause statt „äh“', text: 'Ersetz heute bei einem Gespräch jedes „äh“, das du bemerkst, durch eine Pause.' },
+  { id: 'a3-3', woche: 3, titel: 'Tempo bremsen', text: 'Wenn es heute stressig wird: Sprich bewusst langsamer, wenn alle anderen schneller werden.' },
+  { id: 'a3-4', woche: 3, titel: 'Stimme senken', text: 'Lass heute bei jeder Anweisung die Stimme am Satzende nach unten gehen.' },
+  { id: 'a3-5', woche: 3, titel: 'Warten auf Aufmerksamkeit', text: 'Warte vor der nächsten Ansage, bis wirklich alle zuhören. Erst dann sprechen.' },
+  { id: 'a3-6', woche: 3, titel: 'Drei Sätze', text: 'Gib heute eine Anweisung in genau drei Sätzen: was, wer, bis wann. Dann Pause.' },
+  { id: 'a3-7', woche: 3, titel: 'Rückfrage anbieten', text: 'Biete nach einer Anweisung heute eine echte Rückfrage an und warte kurz auf Antwort.' },
+  { id: 'a4-1', woche: 4, titel: 'Teamansprache ohne Zettel', text: 'Halte heute eine kurze Teamansprache ohne Ablesen, höchstens eine Minute.' },
+  { id: 'a4-2', woche: 4, titel: 'Fünfsatz', text: 'Begründe heute eine Entscheidung im Fünfsatz: Einstieg, drei Gründe, Zielsatz.' },
+  { id: 'a4-3', woche: 4, titel: 'Lob mit Betonung', text: 'Lob heute jemanden konkret und betone dabei das Wichtigste: was genau gut war.' },
+  { id: 'a4-4', woche: 4, titel: 'Frei erklären', text: 'Erklär heute einem Kollegen einen Ablauf frei, ohne Zettel und ohne Füllwörter.' },
+  { id: 'a4-5', woche: 4, titel: 'Klar und warm', text: 'Sprich heute ein schwieriges Thema an: freundlich im Ton, klar in der Sache.' },
+  { id: 'a4-6', woche: 4, titel: 'Wirkung erfragen', text: 'Frag heute eine Person, der du vertraust, ob du in letzter Zeit klarer sprichst.' },
+  { id: 'a4-7', woche: 4, titel: 'Abschlussrunde', text: 'Fass am Schichtende in drei Sätzen zusammen: was gut lief, was offen ist, was morgen zuerst kommt.' },
+];
+
+// Führungsmodus: drei Szenen (Bauplan), jeweils mit Ablauf und wechselnden Situationen.
+export const FUEHRUNG = [
+  {
+    id: 'schichtstart',
+    titel: 'Schichtstart',
+    aufgabe: 'Ziel, Reihenfolge und Zuständige in 60 Sekunden ansagen.',
+    schritte: ['Ziel des Tages', 'Reihenfolge', 'Wer macht was', 'Rückfrage anbieten, dann los'],
+    situationen: [
+      'Viel Volumen, die erste Tour fährt um 7 Uhr. Zwei Leute fehlen.',
+      'Ruhiger Tag, Zeit für Ordnung und Inventurvorbereitung.',
+      'Ein Eilauftrag muss bis 10 Uhr raus, danach normale Touren.',
+      'Neue Kollegin im Team, Gang fünf ist wegen Reparatur bis Mittag gesperrt.',
+      'Hitze in der Halle, viele schwere Paletten auf der Südtour.',
+    ],
+  },
+  {
+    id: 'aufgabe',
+    titel: 'Aufgabe verteilen',
+    aufgabe: 'Was, wer, bis wann. Dann eine Rückfrage anbieten.',
+    schritte: ['Was genau', 'Wer ist zuständig', 'Bis wann', 'Rückfrage: „Was ist dafür noch unklar?“'],
+    situationen: [
+      'Die Retouren von gestern müssen heute eingelagert werden.',
+      'Die Nordtour muss vorgezogen werden, zwei Leute wechseln die Gasse.',
+      'Ein erfahrener Kollege soll die Einarbeitung der Neuen übernehmen.',
+      'Der Bereich vor Tor 3 muss bis zur Spätschicht aufgeräumt sein.',
+      'Zwei Leute sollen eine Stunde länger bleiben, weil der Wareneingang spät kam.',
+    ],
+  },
+  {
+    id: 'kritik',
+    titel: 'Kritikgespräch',
+    aufgabe: 'Beobachtung, Wirkung, Erwartung, Frage an die Person.',
+    schritte: ['Beobachtung: was du gesehen hast, ohne Urteil', 'Wirkung: was das auslöst', 'Erwartung: was du ab jetzt willst', 'Frage: „Wie siehst du das?“'],
+    situationen: [
+      'Ein Mitarbeiter kommt diese Woche zum dritten Mal zu spät aus der Pause.',
+      'Eine Kollegin läuft regelmäßig durch die Staplergasse statt den Fußweg zu nutzen.',
+      'Ein Mitarbeiter hat zweimal falsch kommissioniert, beide Male Reklamationen.',
+      'Ein Kollege schaut beim Kommissionieren ständig aufs Handy.',
+      'Ein Staplerfahrer fährt in den Gängen deutlich zu schnell.',
+    ],
+  },
+];
