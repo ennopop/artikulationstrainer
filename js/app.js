@@ -43,7 +43,14 @@ function start() {
   for (const knopf of document.querySelectorAll('.reiter button')) {
     knopf.addEventListener('click', () => zeige(knopf.dataset.ansicht));
   }
+  window.addEventListener('hashchange', () => zeige(location.hash.slice(1)));
   zeige(location.hash.slice(1));
 }
 
-if (typeof document !== 'undefined') start();
+if (typeof document !== 'undefined') {
+  start();
+  // Offline-Fähigkeit. Fehler hier dürfen die App nie stören.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
