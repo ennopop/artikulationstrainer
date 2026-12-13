@@ -5,6 +5,7 @@ import { AUFWAERMEN, LESETEXTE, THEMEN } from '../inhalte.js';
 import { erstelleSpeicher, MELDUNG_NICHT_GESPEICHERT } from '../storage.js';
 import { woerterProMinute, tempoBewertung } from '../analyse.js';
 import { erstelleAufnahme, zeit } from './aufnahme.js';
+import { zeigeAnsage } from './ansage.js';
 
 const DENKZEIT = 10;
 const REDEZEIT = 60;
@@ -25,6 +26,7 @@ export const SCHRITTE = [
   { id: 'aufwaermen', titel: 'Aufwärmen', minuten: 2, zeichne: zeichneAufwaermen },
   { id: 'lesen', titel: 'Deutlich sprechen', minuten: 2, zeichne: zeichneLesen },
   { id: 'frei', titel: 'Frei reden', minuten: 3, zeichne: zeichneFrei },
+  { id: 'ansage', titel: 'Ansage machen', minuten: 2, ohneWeiter: true, zeichne: (el, { datum, weiter }) => zeigeAnsage(el, datum, weiter) },
   { id: 'check', titel: 'Selbstcheck', minuten: 1, zeichne: zeichneCheck, ohneWeiter: true },
 ];
 

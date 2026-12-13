@@ -22,3 +22,21 @@ export function tempoBewertung(wpm) {
   if (wpm > RICHTWERT.max) return { stufe: 'schnell', text: `Zu schnell. Richtwert: ${RICHTWERT.min} bis ${RICHTWERT.max}. Mach mehr Pausen.` };
   return { stufe: 'gut', text: `Im Richtwert (${RICHTWERT.min} bis ${RICHTWERT.max}). Gut so.` };
 }
+
+export const WEICHMACHER = [
+  'vielleicht', 'eigentlich', 'eventuell', 'irgendwie', 'mal', 'ein bisschen', 'ich denke', 'ich glaube',
+  'sozusagen', 'quasi', 'könntet ihr', 'wäre es möglich', 'wenn es geht',
+];
+
+// Längere Wendungen zuerst, Leerzeichen flexibel. Wortgrenzen über Buchstaben-Lookarounds,
+// weil \b bei Umlauten versagt.
+const MUSTER = new RegExp(
+  '(?<!\\p{L})(?:' +
+  [...WEICHMACHER].sort((a, b) => b.length - a.length).map(w => w.split(' ').join('\\s+')).join('|') +
+  ')(?!\\p{L})',
+  'giu',
+);
+
+export function findeWeichmacher(text) {
+  return [...(text ?? '').matchAll(MUSTER)].map(m => ({ wort: m[0], index: m.index }));
+}

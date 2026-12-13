@@ -166,3 +166,19 @@ audio { width: 100%; margin-top: 10px; }
 .meldung.fehler { color: #c62828; }
 .fertig h2 { font-size: 1.4rem; }
 .fertig p { margin: 6px 0 0; }
+
+/* Ansage */
+textarea {
+  width: 100%; min-height: 110px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--linie); background: var(--bg); color: var(--text);
+  font: inherit; font-size: 16px; line-height: 1.45; resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--akzent); outline-offset: 0; }
+.hilfe { margin: 0 0 8px !important; }
+.pruefung p { margin: 10px 0 0 !important; }
+.vorschau { white-space: pre-wrap; padding: 10px 12px; border-radius: 10px; background: var(--bg); }
+mark { background: #ffe08a; color: #3b2b00; border-radius: 3px; padding: 0 2px; }
+@media (prefers-color-scheme: dark) { mark { background: #7a5a00; color: #fff3cf; } }
+.hinweise { margin: 4px 0 12px; padding-left: 1.2em; }
+.hinweise li { margin: 2px 0; }
+.schritt-inhalt > .knopf { margin-top: 4px; }
