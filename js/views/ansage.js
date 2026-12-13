@@ -29,7 +29,7 @@ export function zeigeAnsage(element, datum, fertig) {
     <div class="karte"><h2>${esc(situation.titel)}</h2><p>${esc(situation.text)}</p></div>
     <div class="karte">
       <label for="ansage-text"><h2>Deine Ansage</h2></label>
-      <p class="leise hilfe">Wer macht was bis wann? Das Wichtigste zuerst.</p>
+      <p class="leise hilfe">Drei Sätze: Was? Wer? Bis wann? Das Wichtigste zuerst, zum Schluss eine Rückfrage anbieten.</p>
       <textarea id="ansage-text" rows="4" placeholder="z. B. „Gang fünf ist bis zehn Uhr gesperrt. Ihr zwei übernehmt Gang sechs, fertig bis halb elf.“"></textarea>
       <div class="pruefung" aria-live="polite"></div>
     </div>
@@ -37,9 +37,11 @@ export function zeigeAnsage(element, datum, fertig) {
       <h2>Jetzt sprechen</h2>
       <ul class="hinweise">
         <li>Ruhig stehen, kurz warten, bis du die Aufmerksamkeit hast.</li>
-        <li>Nach der Kernaussage eine Pause.</li>
+        <li>Den ersten Satz ruhig und tief ansetzen.</li>
+        <li>Nach jedem Satz eine Pause.</li>
         <li>Stimme am Satzende senken: Anweisung, keine Frage.</li>
-        <li>Ruhig bleiben. Nicht lauter, nicht herablassend.</li>
+        <li>Zum Schluss eine echte Rückfrage: „Was ist dafür noch unklar?“</li>
+        <li>Freundlich im Ton, klar in der Sache. Nicht lauter, nicht herablassend.</li>
       </ul>
       <div class="aufnahme-platz"></div>
     </div>
@@ -64,7 +66,7 @@ export function zeigeAnsage(element, datum, fertig) {
   feld.addEventListener('input', pruefe);
   pruefe();
 
-  const aufnahme = erstelleAufnahme(element.querySelector('.aufnahme-platz'), { startText: 'Ansage aufnehmen' });
+  const aufnahme = erstelleAufnahme(element.querySelector('.aufnahme-platz'), { startText: 'Ansage aufnehmen', fuellwoerter: true });
   element.querySelector('[data-aktion=fertig]').addEventListener('click', () => fertig());
 
   return aufnahme.aufraeumen;

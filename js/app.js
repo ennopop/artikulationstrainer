@@ -1,8 +1,9 @@
 // Einstieg der App: Reiter unten, Inhalt der gewählten Ansicht in <main>.
 
 import { zeigeTraining } from './views/training.js';
-import { zeigeFortschritt } from './views/fortschritt.js';
-import { zeigeLektionen } from './views/lektionen.js';
+import { zeigeFuehrung } from './views/fuehrung.js';
+import { zeigeVerlauf } from './views/verlauf.js';
+import { zeigeUebungen } from './views/uebungen.js';
 import { lokalesDatum } from './plan.js';
 
 // Aufräumen der aktuellen Ansicht (Aufnahme stoppen, Uhren anhalten), bevor eine andere gezeigt wird.
@@ -13,18 +14,26 @@ const ANSICHTEN = {
     titel: 'Heute',
     zeichne: el => zeigeTraining(el, lokalesDatum()),
   },
-  fortschritt: {
-    titel: 'Fortschritt',
-    zeichne: el => zeigeFortschritt(el, lokalesDatum()),
+  fuehrung: {
+    titel: 'Führung',
+    zeichne: el => zeigeFuehrung(el, lokalesDatum()),
   },
-  lektionen: {
-    titel: 'Lektionen',
-    zeichne: el => zeigeLektionen(el),
+  verlauf: {
+    titel: 'Verlauf',
+    zeichne: el => zeigeVerlauf(el, lokalesDatum()),
+  },
+  uebungen: {
+    titel: 'Übungen',
+    zeichne: el => zeigeUebungen(el, lokalesDatum()),
   },
 };
 
+// Alte Adressen aus der ersten Version weiter unterstützen.
+const ALT = { fortschritt: 'verlauf', lektionen: 'uebungen' };
+
 export function zeige(ansicht) {
-  const eintrag = ANSICHTEN[ansicht] ? ansicht : 'heute';
+  const ziel = ALT[ansicht] ?? ansicht;
+  const eintrag = ANSICHTEN[ziel] ? ziel : 'heute';
   const { titel, zeichne } = ANSICHTEN[eintrag];
   if (beimVerlassen) { const f = beimVerlassen; beimVerlassen = null; f(); }
   document.getElementById('titel').textContent = titel;

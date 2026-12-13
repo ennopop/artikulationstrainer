@@ -2,7 +2,7 @@
 // ohne Netz oder bei sehr langsamem Netz aus dem Zwischenspeicher.
 // Neue Versionen kommen mit Netz von selbst. VERSION nur erhöhen, wenn Dateien wegfallen oder umbenannt werden.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SPEICHER = `artikulationstrainer-${VERSION}`;
 const WARTEZEIT_MS = 4000;
 
@@ -14,14 +14,17 @@ const DATEIEN = [
   'js/app.js',
   'js/analyse.js',
   'js/inhalte.js',
+  'js/pegel.js',
   'js/plan.js',
   'js/recorder.js',
   'js/storage.js',
   'js/views/ansage.js',
   'js/views/aufnahme.js',
-  'js/views/fortschritt.js',
-  'js/views/lektionen.js',
+  'js/views/bewertung.js',
+  'js/views/fuehrung.js',
   'js/views/training.js',
+  'js/views/uebungen.js',
+  'js/views/verlauf.js',
   'icons/icon-180.png',
   'icons/icon-512.png',
 ];
