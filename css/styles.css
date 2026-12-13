@@ -1,0 +1,122 @@
+:root {
+  --bg: #f6f6f8;
+  --karte: #ffffff;
+  --text: #16171a;
+  --leise: #5d6068;
+  --linie: #dcdde2;
+  --akzent: #0b5cad;
+  --akzent-text: #ffffff;
+  --reiter-hoehe: 64px;
+  --radius: 14px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101114;
+    --karte: #1c1d22;
+    --text: #ececef;
+    --leise: #a0a3ab;
+    --linie: #2e3038;
+    --akzent: #5aa6f0;
+    --akzent-text: #0b0c0f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kopf {
+  padding: calc(env(safe-area-inset-top) + 16px) 20px 8px;
+}
+
+.kopf h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
+main {
+  padding: 8px 16px calc(var(--reiter-hoehe) + env(safe-area-inset-bottom) + 24px);
+  max-width: 640px;
+  margin: 0 auto;
+  outline: none;
+}
+
+.karte {
+  background: var(--karte);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--linie);
+}
+
+.karte h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.karte p { margin: 0; }
+.leise { color: var(--leise); }
+
+/* Reiterleiste unten */
+.reiter {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  background: var(--karte);
+  border-top: 1px solid var(--linie);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 10;
+}
+
+.reiter button {
+  flex: 1;
+  min-height: var(--reiter-hoehe);
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  background: none;
+  color: var(--leise);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.reiter svg { width: 26px; height: 26px; fill: currentColor; }
+
+.reiter button[aria-current="page"] {
+  color: var(--akzent);
+  font-weight: 600;
+}
+
+.reiter button:focus-visible,
+.knopf:focus-visible {
+  outline: 3px solid var(--akzent);
+  outline-offset: -3px;
+}
+
+/* Allgemeine Knöpfe für spätere Ansichten */
+.knopf {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--akzent);
+  color: var(--akzent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
