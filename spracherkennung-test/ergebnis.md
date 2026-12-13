@@ -50,3 +50,21 @@ Die Bedingung im Plan war: vom Home-Bildschirm 3 von 3 Versuchen mit Text, der S
 - Füllwörter: Safari entfernt „ähm“ und „äh“. **Automatisches Füllwort-Zählen ist nicht möglich.**
 - Version 1 bleibt wie geplant: ohne Spracherkennung.
 - Offen und wichtig für Aufgabe 4: Ob die **Aufnahme allein** (ohne Erkennung) vom Home-Bildschirm zuverlässig funktioniert, hat dieser Test nicht geprüft.
+
+## Teil C: Nur Aufnahme vom Home-Bildschirm (Knopf 3, Testseite Version 2, 13.12.2026)
+
+Nachtest, weil in Teil B jede Aufnahme leer war.
+
+| Versuch | Ablauf | Aufnahme |
+|---|---|---|
+| 1 | normal | 5,2 s, 117 KB |
+| 2 | nach Wechsel aus der App und zurück | 4,4 s, 99 KB |
+| 3 | normal | 5,5 s, 136 KB |
+| 4 | iPhone während der Aufnahme gesperrt | sauber gestoppt, 3,2 s, 40 KB |
+
+- Die Stimme war beim Abspielen zu hören (Aussage Enrico).
+- Nach dem Sperren war der orange Mikrofon-Punkt weg, das Mikrofon wurde also freigegeben.
+- Beim Sperren schaltet iOS das Mikrofon erst stumm. Die Seite erkennt das Ausblenden und stoppt die Aufnahme.
+- Nicht ausdrücklich getestet: eine weitere Aufnahme direkt nach dem Entsperren. Eine Aufnahme nach einem App-Wechsel lief aber normal (Versuch 2). Das Sperren wird in Aufgabe 8 ohnehin noch einmal geprüft.
+
+**Folgerung:** Die Aufnahme allein funktioniert vom Home-Bildschirm zuverlässig. Die leeren Aufnahmen in Teil B kamen von der gleichzeitig laufenden Spracherkennung. Die Web-App ohne Spracherkennung (Version 1) ist auf diesem iPhone machbar. Regel für später: Spracherkennung und Aufnahme nie gleichzeitig betreiben.
