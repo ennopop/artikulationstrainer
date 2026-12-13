@@ -40,3 +40,21 @@ const MUSTER = new RegExp(
 export function findeWeichmacher(text) {
   return [...(text ?? '').matchAll(MUSTER)].map(m => ({ wort: m[0], index: m.index }));
 }
+
+const PUNKT_IDS = ['deutlich', 'tempo', 'fuellwoerter', 'punkt', 'fuehrung'];
+
+// Kennzahlen für den Fortschritt. Einträge nach Datum sortiert (wie ladeEintraege sie liefert).
+export function auswertung(eintraege, anzahl = 7) {
+  if (!eintraege.length) return { tage: 0, schnitt: null, tempoLetztes: null, tempoSchnitt: null };
+  const letzte = eintraege.slice(-anzahl);
+  const schnitt = {};
+  for (const p of PUNKT_IDS) schnitt[p] = letzte.reduce((s, e) => s + e.check[p], 0) / letzte.length;
+  const tempi = letzte.map(e => e.wpm).filter(w => w !== null);
+  const alleTempi = eintraege.map(e => e.wpm).filter(w => w !== null);
+  return {
+    tage: eintraege.length,
+    schnitt,
+    tempoLetztes: alleTempi.length ? alleTempi[alleTempi.length - 1] : null,
+    tempoSchnitt: tempi.length ? Math.round(tempi.reduce((s, w) => s + w, 0) / tempi.length) : null,
+  };
+}

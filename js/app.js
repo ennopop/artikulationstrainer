@@ -1,6 +1,8 @@
 // Einstieg der App: Reiter unten, Inhalt der gewählten Ansicht in <main>.
 
 import { zeigeTraining } from './views/training.js';
+import { zeigeFortschritt } from './views/fortschritt.js';
+import { zeigeLektionen } from './views/lektionen.js';
 import { lokalesDatum } from './plan.js';
 
 // Aufräumen der aktuellen Ansicht (Aufnahme stoppen, Uhren anhalten), bevor eine andere gezeigt wird.
@@ -13,15 +15,11 @@ const ANSICHTEN = {
   },
   fortschritt: {
     titel: 'Fortschritt',
-    zeichne: el => {
-      el.innerHTML = '<div class="karte"><p>Noch kein Training.</p></div>';
-    },
+    zeichne: el => zeigeFortschritt(el, lokalesDatum()),
   },
   lektionen: {
     titel: 'Lektionen',
-    zeichne: el => {
-      el.innerHTML = '<div class="karte"><p class="leise">Die Lektionen kommen in einem der nächsten Schritte.</p></div>';
-    },
+    zeichne: el => zeigeLektionen(el),
   },
 };
 

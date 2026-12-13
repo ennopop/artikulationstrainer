@@ -182,3 +182,37 @@ mark { background: #ffe08a; color: #3b2b00; border-radius: 3px; padding: 0 2px; 
 .hinweise { margin: 4px 0 12px; padding-left: 1.2em; }
 .hinweise li { margin: 2px 0; }
 .schritt-inhalt > .knopf { margin-top: 4px; }
+
+/* Fortschritt */
+.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kachel { display: flex; flex-direction: column; align-items: flex-start; }
+.kachel .gross { font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.karte > p.leise { margin: 0 0 10px; }
+.wert { display: grid; grid-template-columns: 9.5em 1fr 2.2em; align-items: center; gap: 10px; padding: 6px 0; }
+.wert strong { text-align: right; font-variant-numeric: tabular-nums; }
+.wert-balken { height: 8px; background: var(--linie); border-radius: 4px; overflow: hidden; }
+.wert-balken span { display: block; height: 100%; background: var(--akzent); border-radius: 4px; }
+.refs .ref { margin: 8px 0 12px; }
+.refs .ref span { font-weight: 600; }
+.refs audio { margin-top: 4px; }
+.ref-aufnahme .lesetext { padding: 12px; border-radius: 10px; background: var(--bg); margin: 12px 0; }
+
+/* Lektionen */
+.einleitung { margin: 0 0 12px; }
+.lektion { padding: 0; }
+.lektion summary {
+  list-style: none; cursor: pointer; min-height: 52px; padding: 14px 44px 14px 16px;
+  display: flex; align-items: center; gap: 12px; font-weight: 600; position: relative;
+}
+.lektion summary::-webkit-details-marker { display: none; }
+.lektion summary::after {
+  content: ''; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px;
+  border-right: 2px solid var(--leise); border-bottom: 2px solid var(--leise);
+  transform: translateY(-70%) rotate(45deg); transition: transform .15s;
+}
+.lektion[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.lektion .nr {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg); color: var(--akzent); font-size: .9rem;
+}
+.lektion p { margin: 0 !important; padding: 0 16px 16px; line-height: 1.55; }

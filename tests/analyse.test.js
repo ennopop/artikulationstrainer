@@ -45,3 +45,23 @@ test('Weichmacher: mehrteilig, Position, Groß/klein, Zeilenumbruch', () => {
   assert.deepEqual(findeWeichmacher('Malte, das ist normal. Diesmal mal nicht.').map(x => x.wort), ['mal']);
   assert.deepEqual(findeWeichmacher(''), []);
 });
+
+import { auswertung } from '../js/analyse.js';
+
+const e = (datum, w, wpm = null) => ({ datum, check: { deutlich: w, tempo: w, fuellwoerter: 1, punkt: 3, fuehrung: w }, wpm });
+
+test('Auswertung: leer', () => {
+  assert.deepEqual(auswertung([]), { tage: 0, schnitt: null, tempoLetztes: null, tempoSchnitt: null });
+});
+
+test('Auswertung: Durchschnitt der letzten 7 Einträge, Tempo ohne Lücken', () => {
+  const liste = [e('2026-12-01', 1, 100)];
+  for (let i = 2; i <= 8; i++) liste.push(e(`2026-12-0${i}`, i % 2 ? 3 : 2, i === 8 ? null : 130));
+  const a = auswertung(liste);
+  assert.equal(a.tage, 8);
+  // letzte 7: Tage 2..8 → Werte 2,3,2,3,2,3,2 → 17/7
+  assert.equal(a.schnitt.deutlich, 17 / 7);
+  assert.equal(a.schnitt.punkt, 3);
+  assert.equal(a.tempoLetztes, 130);   // Tag 8 ohne Tempo: letztes vorhandenes
+  assert.equal(a.tempoSchnitt, 130);   // Tage 2..7 innerhalb der letzten 7
+});
