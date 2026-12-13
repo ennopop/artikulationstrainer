@@ -63,3 +63,32 @@ export function lokalesDatum(d = new Date()) {
   const zwei = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
 }
+
+// ISO-Kalenderwoche als 'YYYY-Www' (Woche beginnt Montag, Woche 1 enthält den ersten Donnerstag).
+export function isoWoche(datum) {
+  const tag = tagesnummer(datum);
+  if (!Number.isFinite(tag)) return '';
+  const d = new Date(tag * MS_PRO_TAG);
+  const wochentag = (d.getUTCDay() + 6) % 7; // Mo = 0
+  const donnerstag = new Date((tag - wochentag + 3) * MS_PRO_TAG);
+  const jahr = donnerstag.getUTCFullYear();
+  const ersterTag = Date.UTC(jahr, 0, 1) / MS_PRO_TAG;
+  const nr = Math.floor((tag - wochentag + 3 - ersterTag) / 7) + 1;
+  return `${jahr}-W${String(nr).padStart(2, '0')}`;
+}
+
+// Woche im Vier-Wochen-Plan (1 bis 4), gezählt ab dem Starttag.
+export function programmWoche(start, datum) {
+  const a = tagesnummer(start), b = tagesnummer(datum);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return 1;
+  return (Math.floor((b - a) / 7) % 4) + 1;
+}
+
+// Alltagsauftrag für den Tag: aus der Plan-Woche, jeden Tag ein anderer.
+export function alltagsauftrag(auftraege, start, datum) {
+  const woche = programmWoche(start, datum);
+  const liste = auftraege.filter(a => a.woche === woche);
+  const a = tagesnummer(start), b = tagesnummer(datum);
+  const index = Number.isFinite(a) && Number.isFinite(b) && b >= a ? (b - a) % 7 : 0;
+  return liste[index % liste.length];
+}

@@ -46,22 +46,37 @@ test('Weichmacher: mehrteilig, Position, Groß/klein, Zeilenumbruch', () => {
   assert.deepEqual(findeWeichmacher(''), []);
 });
 
-import { auswertung } from '../js/analyse.js';
+import { auswertung, wochenUebersicht } from '../js/analyse.js';
 
-const e = (datum, w, wpm = null) => ({ datum, check: { deutlich: w, tempo: w, fuellwoerter: 1, punkt: 3, fuehrung: w }, wpm });
+const c = w => ({ deutlichkeit: w, tempo: w, pausen: 3, struktur: 5, verbindung: w });
+const e = (datum, w, wpm = null, pausen = null, fuellwoerter = null) => ({ datum, check: w ? c(w) : null, wpm, pausen, fuellwoerter });
 
 test('Auswertung: leer', () => {
-  assert.deepEqual(auswertung([]), { tage: 0, schnitt: null, tempoLetztes: null, tempoSchnitt: null });
+  assert.deepEqual(auswertung([]), { tage: 0, schnitt: null, bewertet: 0, tempoLetztes: null, tempoSchnitt: null, pausenSchnitt: null, fuellSchnitt: null });
 });
 
-test('Auswertung: Durchschnitt der letzten 7 Einträge, Tempo ohne Lücken', () => {
-  const liste = [e('2026-12-01', 1, 100)];
-  for (let i = 2; i <= 8; i++) liste.push(e(`2026-12-0${i}`, i % 2 ? 3 : 2, i === 8 ? null : 130));
+test('Auswertung: letzte 7 bewertete Einträge, Messwerte ohne Lücken', () => {
+  const liste = [e('2026-12-01', 1, 100, 10, 5)];
+  for (let i = 2; i <= 8; i++) liste.push(e(`2026-12-0${i}`, i % 2 ? 5 : 3, i === 8 ? null : 130, 12, i === 8 ? null : 2));
+  liste.push(e('2026-12-09', null, null)); // alter Eintrag ohne Bewertung
   const a = auswertung(liste);
-  assert.equal(a.tage, 8);
-  // letzte 7: Tage 2..8 → Werte 2,3,2,3,2,3,2 → 17/7
-  assert.equal(a.schnitt.deutlich, 17 / 7);
-  assert.equal(a.schnitt.punkt, 3);
-  assert.equal(a.tempoLetztes, 130);   // Tag 8 ohne Tempo: letztes vorhandenes
-  assert.equal(a.tempoSchnitt, 130);   // Tage 2..7 innerhalb der letzten 7
+  assert.equal(a.tage, 9);
+  assert.equal(a.bewertet, 7);
+  assert.equal(a.schnitt.deutlichkeit, (3 + 5 + 3 + 5 + 3 + 5 + 3) / 7);
+  assert.equal(a.schnitt.struktur, 5);
+  assert.equal(a.tempoLetztes, 130);
+  assert.equal(a.tempoSchnitt, 130);
+  assert.equal(a.pausenSchnitt, 12);
+  assert.equal(a.fuellSchnitt, 2);
+});
+
+test('Wochenübersicht: neueste Woche zuerst, Durchschnitte je Woche', () => {
+  const w = wochenUebersicht([e('2026-12-07', 3, 120, 10, 4), e('2026-12-09', 5, 140, 14, 2), e('2026-12-14', 4, null, null, null)]);
+  assert.deepEqual(w.map(x => x.woche), ['2026-W51', '2026-W50']);
+  assert.equal(w[1].tage, 2);
+  assert.equal(w[1].tempo, 130);
+  assert.equal(w[1].pausen, 12);
+  assert.equal(w[1].fuellwoerter, 3);
+  assert.equal(w[1].bewertung, (3 + 3 + 3 + 5 + 3 + 5 + 5 + 3 + 5 + 5) / 10);
+  assert.equal(w[0].tempo, null);
 });
